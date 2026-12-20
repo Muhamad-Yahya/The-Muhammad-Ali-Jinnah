@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ExternalLink } from "lucide-react";
 import { PARTITION_INDEPENDENCE_DATA } from "@/content/jinnah-movement";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -96,33 +97,42 @@ export function PartitionIndependenceSection() {
 
         {/* Chronological Sequence + Dual Independence Plates */}
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
-          <div className="space-y-8 lg:col-span-7">
-            {PARTITION_INDEPENDENCE_DATA.chronology.map((step, index) => (
-              <article
-                key={step.date}
-                data-part-reveal
-                className="border-l-2 border-heritage-gold/65 pl-6"
-              >
-                <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-heritage-gold uppercase">
-                  <span>0{index + 1}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>{step.date}</span>
-                </div>
-                <h3 className="mt-2 font-display text-2xl font-medium text-flag-white sm:text-3xl">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-heritage-ivory/82 sm:text-base">
-                  {step.detail}
-                </p>
-              </article>
-            ))}
-
-            <p
-              data-part-reveal
-              className="border-t border-border-dark pt-4 text-[11px] tracking-[0.14em] text-muted-grey uppercase"
+          <div className="lg:col-span-7">
+            <ExpandableSectionContent
+              controlClassName="text-heritage-gold"
+              previewItems
+              className="space-y-8 text-base leading-relaxed"
             >
-              Sources: {PARTITION_INDEPENDENCE_DATA.source}
-            </p>
+              {PARTITION_INDEPENDENCE_DATA.chronology.map((step, index) => (
+                <article
+                  key={step.date}
+                  data-part-reveal
+                  className="border-l-2 border-heritage-gold/65 pl-6"
+                >
+                  <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold tracking-[0.2em] text-heritage-gold uppercase">
+                    <span>0{index + 1}</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{step.date}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-2xl font-medium text-flag-white sm:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p
+                    data-expandable-item
+                    className="mt-2.5 overflow-hidden text-sm leading-relaxed text-heritage-ivory/82 transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none sm:text-base"
+                  >
+                    {step.detail}
+                  </p>
+                </article>
+              ))}
+
+              <p
+                data-part-reveal
+                className="border-t border-border-dark pt-4 text-[11px] tracking-[0.14em] text-muted-grey uppercase"
+              >
+                Sources: {PARTITION_INDEPENDENCE_DATA.source}
+              </p>
+            </ExpandableSectionContent>
           </div>
 
           <div className="space-y-8 lg:col-span-5">

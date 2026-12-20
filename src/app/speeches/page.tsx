@@ -7,7 +7,7 @@ import { SpeechesQuotationsArchive } from "@/components/speeches/SpeechesQuotati
 import { SpeechesSourcesDirectory } from "@/components/speeches/SpeechesSourcesDirectory";
 
 export const metadata: Metadata = {
-  title: "Speeches & Quotations — The Words That Shaped a Nation | THE WORLD OF JINNAH",
+  title: "Speeches & Quotations | The Words That Shaped a Nation | THE WORLD OF JINNAH",
   description:
     "Explore the verified speeches, 11 August 1947 Constituent Assembly address, official transcripts, and authenticated quotations of Quaid-e-Azam Muhammad Ali Jinnah.",
 };

@@ -9,6 +9,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink, FileText } from "lucide-react";
 import { LAHORE_RESOLUTION_DATA } from "@/content/jinnah-movement";
 import { cn } from "@/lib/utils";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -114,10 +115,6 @@ export function LahoreResolutionSection() {
           data-lahore-reveal
           className="flex flex-wrap items-center justify-between gap-4 border-b border-border-dark pb-5"
         >
-          <span className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-heritage-gold uppercase">
-            <span className="h-px w-8 bg-heritage-gold" aria-hidden="true" />
-            <span>{LAHORE_RESOLUTION_DATA.label}</span>
-          </span>
           <span className="text-[11px] tracking-[0.2em] text-heritage-ivory/80 uppercase">
             {LAHORE_RESOLUTION_DATA.subtitle}
           </span>
@@ -199,7 +196,11 @@ export function LahoreResolutionSection() {
         </div>
 
         {/* Distinct Leadership Roles */}
-        <div className="mt-14 grid grid-cols-1 divide-y divide-border-dark border-y border-border-dark md:grid-cols-3 md:divide-x md:divide-y-0">
+        <ExpandableSectionContent
+          controlClassName="text-heritage-gold"
+          previewItems
+          className="mt-14 grid grid-cols-1 divide-y divide-border-dark border-y border-border-dark text-sm leading-relaxed md:grid-cols-3 md:divide-x md:divide-y-0 sm:text-base"
+        >
           {LAHORE_RESOLUTION_DATA.roles.map((person) => (
             <div
               key={person.name}
@@ -212,12 +213,15 @@ export function LahoreResolutionSection() {
               <h3 className="mt-2 font-display text-2xl font-medium text-flag-white">
                 {person.name}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-heritage-ivory/82">
+              <p
+                data-expandable-item
+                className="mt-3 overflow-hidden text-sm leading-relaxed text-heritage-ivory/82 transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none"
+              >
                 {person.detail}
               </p>
             </div>
           ))}
-        </div>
+        </ExpandableSectionContent>
 
         {/* Interactive Primary Document Panel */}
         <div

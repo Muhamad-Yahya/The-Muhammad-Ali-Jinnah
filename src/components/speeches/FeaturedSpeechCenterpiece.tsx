@@ -141,10 +141,6 @@ export function FeaturedSpeechCenterpiece() {
           data-aug11-reveal
           className="flex flex-wrap items-center justify-between gap-4 border-b border-border-dark pb-5"
         >
-          <span className="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-heritage-gold uppercase">
-            <span className="h-px w-8 bg-heritage-gold" aria-hidden="true" />
-            <span>Featured Historical Address · {speech.date}</span>
-          </span>
           <span className="border border-heritage-gold/45 bg-midnight-emerald/55 px-3 py-1 text-[10px] font-semibold tracking-[0.18em] text-heritage-gold uppercase">
             {speech.recordType}
           </span>

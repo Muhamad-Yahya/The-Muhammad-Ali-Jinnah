@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ExternalLink } from "lucide-react";
 import { HISTORICAL_BACKGROUND } from "@/content/jinnah-movement";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -86,7 +87,11 @@ export function HistoricalBackground() {
               {HISTORICAL_BACKGROUND.lead}
             </p>
 
-            <div className="mt-10 divide-y divide-border-light border-y border-border-light">
+            <ExpandableSectionContent
+              controlClassName="text-pakistan-green"
+              previewItems
+              className="mt-10 divide-y divide-border-light border-y border-border-light"
+            >
               {HISTORICAL_BACKGROUND.developments.map((item) => (
                 <article key={item.period} data-bg-reveal className="py-6">
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-baseline">
@@ -97,14 +102,17 @@ export function HistoricalBackground() {
                       <h3 className="font-display text-2xl font-medium text-slate-ink">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-ink/82 sm:text-base">
+                      <p
+                        data-expandable-item
+                        className="mt-2 overflow-hidden text-sm leading-relaxed text-slate-ink/82 transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none sm:text-base"
+                      >
                         {item.summary}
                       </p>
                     </div>
                   </div>
                 </article>
               ))}
-            </div>
+            </ExpandableSectionContent>
 
             <p
               data-bg-reveal

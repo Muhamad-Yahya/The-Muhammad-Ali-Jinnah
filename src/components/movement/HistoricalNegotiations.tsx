@@ -9,6 +9,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { NEGOTIATION_STAGES } from "@/content/jinnah-movement";
 import { cn } from "@/lib/utils";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -146,62 +147,65 @@ export function HistoricalNegotiations() {
                   {stage.subtitle}
                 </p>
 
-                <p className="mt-5 text-base leading-relaxed text-slate-ink/84">
-                  {stage.context}
-                </p>
+                <ExpandableSectionContent
+                  controlClassName="text-pakistan-green"
+                  className="mt-5 text-sm leading-relaxed sm:text-base"
+                >
+                  <p className="text-slate-ink/84">{stage.context}</p>
 
-                <div className="mt-7 border-t border-border-light pt-6">
-                  <p className="text-[10px] font-semibold tracking-[0.22em] text-pakistan-green uppercase">
-                    Key Proposals &amp; Mandate
-                  </p>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-ink/84 sm:text-base">
-                    {stage.proposals.map((prop, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-pakistan-green" />
-                        <span>{prop}</span>
-                      </li>
+                  <div className="mt-7 border-t border-border-light pt-6">
+                    <p className="text-[10px] font-semibold tracking-[0.22em] text-pakistan-green uppercase">
+                      Key Proposals &amp; Mandate
+                    </p>
+                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-ink/84 sm:text-base">
+                      {stage.proposals.map((prop, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-pakistan-green" />
+                          <span>{prop}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-7 grid grid-cols-1 gap-5 border-y border-border-light py-6 sm:grid-cols-2">
+                    {stage.positions.map((pos) => (
+                      <div
+                        key={pos.label}
+                        className="border-l-2 border-pakistan-green/50 pl-4"
+                      >
+                        <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
+                          {pos.label}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/84">
+                          {pos.detail}
+                        </p>
+                      </div>
                     ))}
-                  </ul>
-                </div>
+                  </div>
 
-                <div className="mt-7 grid grid-cols-1 gap-5 border-y border-border-light py-6 sm:grid-cols-2">
-                  {stage.positions.map((pos) => (
-                    <div
-                      key={pos.label}
-                      className="border-l-2 border-pakistan-green/50 pl-4"
-                    >
+                  <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
                       <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
-                        {pos.label}
+                        Outcome
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/84">
-                        {pos.detail}
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/82">
+                        {stage.outcome}
                       </p>
                     </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
-                      Outcome
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/82">
-                      {stage.outcome}
-                    </p>
+                    <div>
+                      <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
+                        Historical Significance
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/82">
+                        {stage.significance}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
-                      Historical Significance
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-ink/82">
-                      {stage.significance}
-                    </p>
-                  </div>
-                </div>
 
-                <p className="mt-6 text-[11px] tracking-[0.14em] text-slate-ink/60 uppercase">
-                  Source: {stage.source}
-                </p>
+                  <p className="mt-6 text-[11px] tracking-[0.14em] text-slate-ink/60 uppercase">
+                    Source: {stage.source}
+                  </p>
+                </ExpandableSectionContent>
               </div>
 
               {stage.image && (

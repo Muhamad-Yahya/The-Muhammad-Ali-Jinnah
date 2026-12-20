@@ -31,7 +31,7 @@ const dmSerifDisplay = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "THE WORLD OF JINNAH — Discover the Man. Explore the Legacy.",
+  title: "THE WORLD OF JINNAH | Discover the Man. Explore the Legacy.",
   description:
     "An immersive digital heritage experience dedicated to the life, constitutional vision, leadership, and enduring legacy of Quaid-e-Azam Muhammad Ali Jinnah, Founder of Pakistan.",
   keywords: [

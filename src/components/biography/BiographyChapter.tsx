@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowDown, ArrowRight, BookMarked } from "lucide-react";
 import type { BiographyChapterData } from "@/types/heritage";
 import { HistoricalImage } from "@/components/biography/HistoricalImage";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -360,28 +361,30 @@ function SplitLayout({
           {chapter.lead}
         </p>
 
-        <div
-          data-chapter-reveal
-          className={cn(
-            "mt-7 space-y-5 text-base leading-[1.8] sm:text-[17px]",
-            bodyTextClass,
-          )}
-        >
-          {chapter.paragraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className={cn(
-                index === 0 &&
-                  "first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-5xl first-letter:leading-[0.86] first-letter:font-medium",
-                index === 0 &&
-                  (isLight
-                    ? "first-letter:text-pakistan-green"
-                    : "first-letter:text-heritage-gold"),
-              )}
-            >
-              {paragraph}
-            </p>
-          ))}
+        <div data-chapter-reveal className="mt-7">
+          <ExpandableSectionContent
+            controlClassName={accentTextClass}
+            className={cn(
+              "space-y-5 text-base leading-[1.8] sm:text-[17px]",
+              bodyTextClass,
+            )}
+          >
+            {chapter.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={cn(
+                  index === 0 &&
+                    "first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-5xl first-letter:leading-[0.86] first-letter:font-medium",
+                  index === 0 &&
+                    (isLight
+                      ? "first-letter:text-pakistan-green"
+                      : "first-letter:text-heritage-gold"),
+                )}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </ExpandableSectionContent>
         </div>
       </div>
     </div>
@@ -449,11 +452,16 @@ function MonographLayout({
           <p className="text-[11px] font-semibold tracking-[0.22em] text-heritage-gold uppercase">
             Advocate · Bombay High Court · 1896–1913
           </p>
-          {chapter.paragraphs.map((paragraph, index) => (
-            <p key={index} className={index === 0 ? undefined : bodyTextClass}>
-              {paragraph}
-            </p>
-          ))}
+          <ExpandableSectionContent
+            controlClassName="text-heritage-gold"
+            className="space-y-5"
+          >
+            {chapter.paragraphs.map((paragraph, index) => (
+              <p key={index} className={index === 0 ? undefined : bodyTextClass}>
+                {paragraph}
+              </p>
+            ))}
+          </ExpandableSectionContent>
         </div>
       </div>
     </div>
@@ -525,26 +533,28 @@ function DualPlateLayout({
       </div>
 
       {/* Three-Phase Chronological Narrative */}
-      <div
-        data-chapter-reveal
-        className={cn(
-          "mt-12 grid grid-cols-1 gap-7 text-base leading-[1.78] lg:grid-cols-3 lg:gap-9",
-          bodyTextClass,
-        )}
-      >
-        {chapter.paragraphs.map((paragraph, index) => (
-          <div key={index} className={cn("border-t pt-5", borderClass)}>
-            <p
-              className={cn(
-                "mb-3 text-[10px] font-semibold tracking-[0.22em] uppercase",
-                accentTextClass,
-              )}
-            >
-              {stageLabels[index] ?? `Part 0${index + 1}`}
-            </p>
-            <p>{paragraph}</p>
-          </div>
-        ))}
+      <div data-chapter-reveal className="mt-12">
+        <ExpandableSectionContent
+          controlClassName={accentTextClass}
+          className={cn(
+            "grid grid-cols-1 gap-7 text-base leading-[1.78] lg:grid-cols-3 lg:gap-9",
+            bodyTextClass,
+          )}
+        >
+          {chapter.paragraphs.map((paragraph, index) => (
+            <div key={index} className={cn("border-t pt-5", borderClass)}>
+              <p
+                className={cn(
+                  "mb-3 text-[10px] font-semibold tracking-[0.22em] uppercase",
+                  accentTextClass,
+                )}
+              >
+                {stageLabels[index] ?? `Part 0${index + 1}`}
+              </p>
+              <p>{paragraph}</p>
+            </div>
+          ))}
+        </ExpandableSectionContent>
       </div>
     </div>
   );
@@ -576,16 +586,20 @@ function EditorialWideLayout({
             {chapter.lead}
           </p>
 
-          <div
-            data-chapter-reveal
-            className={cn(
-              "mt-7 space-y-5 text-base leading-[1.8] sm:text-[17px]",
-              bodyTextClass,
-            )}
-          >
-            {chapter.paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+          <div data-chapter-reveal className="mt-7">
+            <ExpandableSectionContent
+              controlClassName={accentTextClass}
+              className={cn(
+                "space-y-5 text-base leading-[1.8] sm:text-[17px]",
+                bodyTextClass,
+              )}
+            >
+              {chapter.paragraphs.map((paragraph, index) => (
+                <p key={index}>
+                  {paragraph}
+                </p>
+              ))}
+            </ExpandableSectionContent>
           </div>
         </div>
 

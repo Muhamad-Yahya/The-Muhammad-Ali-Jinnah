@@ -7,7 +7,7 @@ import { GalleryProvenanceSection } from "@/components/gallery/GalleryProvenance
 
 export const metadata: Metadata = {
   title:
-    "People & Photographs — The People. The Moments. The Legacy. | THE WORLD OF JINNAH",
+    "People & Photographs | The People. The Moments. The Legacy. | THE WORLD OF JINNAH",
   description:
     "Explore the unified historical photography exhibition and personalities archive of THE WORLD OF JINNAH: authentic portraits, verified archival plates, provenance records, and connections to Pakistan's founding.",
 };

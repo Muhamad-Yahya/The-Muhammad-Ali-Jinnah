@@ -42,16 +42,6 @@ export function TimelineHero() {
             0.12,
           )
           .from(
-            "[data-tlhero-label]",
-            {
-              y: 14,
-              opacity: 0,
-              duration: 0.65,
-              clearProps: "transform,opacity",
-            },
-            0.35,
-          )
-          .from(
             "[data-tlhero-line]",
             {
               yPercent: 105,
@@ -135,14 +125,6 @@ export function TimelineHero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7 lg:pr-8">
-          <div
-            data-tlhero-label
-            className="mb-5 flex items-center gap-3.5 text-[11px] font-semibold tracking-[0.26em] text-heritage-gold uppercase sm:text-xs"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>{TIMELINE_HERO.label}</span>
-          </div>
-
           <h1
             id="tl-hero-heading"
             className="font-display text-[clamp(2.85rem,6vw,5.85rem)] font-medium tracking-[-0.02em] leading-[0.94] text-flag-white"

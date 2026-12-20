@@ -43,16 +43,6 @@ export function MovementHero() {
             0.12,
           )
           .from(
-            "[data-mvhero-label]",
-            {
-              y: 14,
-              opacity: 0,
-              duration: 0.65,
-              clearProps: "transform,opacity",
-            },
-            0.35,
-          )
-          .from(
             "[data-mvhero-line]",
             {
               yPercent: 105,
@@ -130,14 +120,6 @@ export function MovementHero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6 lg:pr-6">
-          <div
-            data-mvhero-label
-            className="mb-5 flex items-center gap-3.5 text-[11px] font-semibold tracking-[0.26em] text-heritage-gold uppercase sm:text-xs"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>{MOVEMENT_HERO.label}</span>
-          </div>
-
           <h1
             id="mv-hero-heading"
             className="font-display text-[clamp(2.75rem,5.7vw,5.65rem)] font-medium tracking-[-0.02em] leading-[0.94] text-flag-white"
@@ -261,7 +243,7 @@ export function MovementHero() {
         data-mvhero-fade
         className="relative z-10 mx-auto mt-12 w-full max-w-[1440px] border-t border-border-dark/75 px-5 pt-4 sm:px-8 lg:px-12"
       >
-        <div className="flex items-center gap-3 overflow-x-auto pb-1 text-[11px] font-medium tracking-[0.16em] text-heritage-ivory/75 uppercase">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-1 text-[11px] font-medium tracking-[0.16em] text-heritage-ivory/75 uppercase">
           {[
             { label: "01 Background", id: "#historical-background" },
             { label: "02 Muslim League", id: "#muslim-league" },

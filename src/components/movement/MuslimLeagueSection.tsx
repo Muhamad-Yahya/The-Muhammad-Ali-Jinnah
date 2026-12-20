@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowDown, ExternalLink } from "lucide-react";
 import { MUSLIM_LEAGUE_DATA } from "@/content/jinnah-movement";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -126,7 +127,11 @@ export function MuslimLeagueSection() {
         </div>
 
         {/* Four-Stage Organizational Evolution */}
-        <div className="mt-14 grid grid-cols-1 divide-y divide-border-dark border-y border-border-dark md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4">
+        <ExpandableSectionContent
+          controlClassName="text-heritage-gold"
+          previewItems
+          className="mt-14 grid grid-cols-1 divide-y divide-border-dark border-y border-border-dark md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4"
+        >
           {MUSLIM_LEAGUE_DATA.milestones.map((item) => (
             <article
               key={item.date}
@@ -140,13 +145,16 @@ export function MuslimLeagueSection() {
                 <h3 className="mt-3 font-display text-2xl font-medium text-flag-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-heritage-ivory/80">
+                <p
+                  data-expandable-item
+                  className="mt-3 overflow-hidden text-sm leading-relaxed text-heritage-ivory/80 transition-[max-height] duration-300 ease-in-out motion-reduce:transition-none"
+                >
                   {item.detail}
                 </p>
               </div>
             </article>
           ))}
-        </div>
+        </ExpandableSectionContent>
 
         <div
           data-aiml-reveal

@@ -7,7 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight, ArrowUp } from "lucide-react";
-import { ARCHIVAL_IMAGES, SITE_BRAND } from "@/content/jinnah-homepage";
+import { ARCHIVAL_IMAGES } from "@/content/jinnah-homepage";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -91,22 +91,10 @@ export function LegacySection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="mx-auto flex max-w-4xl flex-col items-start lg:items-center lg:text-center">
-          <div
-            data-legacy-reveal
-            className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.26em] text-heritage-gold uppercase"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>{SITE_BRAND.name} · 1876 – 1948</span>
-            <span
-              className="hidden h-px w-8 bg-heritage-gold/75 lg:block"
-              aria-hidden="true"
-            />
-          </div>
-
           <h2
             id="legacy-heading"
             data-legacy-reveal
-            className="mt-6 font-display text-[clamp(2.75rem,5.8vw,5.75rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
+            className="font-display text-[clamp(2.75rem,5.8vw,5.75rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
           >
             A LEGACY THAT SHAPED A NATION.
           </h2>

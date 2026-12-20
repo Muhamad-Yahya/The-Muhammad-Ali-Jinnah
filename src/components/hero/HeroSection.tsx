@@ -46,16 +46,6 @@ export function HeroSection() {
             0.15,
           )
           .from(
-            "[data-hero-label]",
-            {
-              y: 14,
-              opacity: 0,
-              duration: 0.7,
-              clearProps: "transform,opacity",
-            },
-            0.55,
-          )
-          .from(
             "[data-hero-line]",
             {
               yPercent: 108,
@@ -260,14 +250,6 @@ export function HeroSection() {
 
         {/* Left Editorial Typography & Actions */}
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-6 lg:pr-6">
-          <div
-            data-hero-label
-            className="mb-5 flex items-center gap-3.5 text-[11px] font-semibold tracking-[0.28em] text-heritage-gold uppercase sm:text-xs"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>THE FOUNDER OF PAKISTAN</span>
-          </div>
-
           <h1 className="font-display text-[clamp(2.9rem,6.1vw,6.15rem)] font-medium tracking-[-0.02em] leading-[0.94] text-flag-white">
             <span className="block overflow-hidden pb-1">
               <span data-hero-line className="block">

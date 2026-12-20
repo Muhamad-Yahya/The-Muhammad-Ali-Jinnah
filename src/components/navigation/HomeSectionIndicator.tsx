@@ -8,21 +8,16 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const HOME_SECTIONS = [
-  { id: "hero", title: "ONE NATION. ONE DREAM. ONE LEADER.", light: false },
+  { id: "hero", title: "ONE NATION. ONE DREAM. ONE LEADER." },
   {
     id: "biography",
     title: "THE STORY OF A MAN. THE BIRTH OF A NATION.",
-    light: true,
   },
-  { id: "timeline", title: "DEFINING CHAPTERS", light: false },
-  {
-    id: "verified-milestones",
-    title: "DATES CARVED INTO HISTORY",
-    light: true,
-  },
-  { id: "speeches", title: "WORDS THAT BUILT A NATION", light: false },
-  { id: "gallery", title: "AUTHENTIC ARCHIVAL PLATES", light: false },
-  { id: "legacy", title: "A LEGACY THAT SHAPED A NATION.", light: false },
+  { id: "timeline", title: "DEFINING CHAPTERS" },
+  { id: "verified-milestones", title: "DATES CARVED INTO HISTORY" },
+  { id: "speeches", title: "WORDS THAT BUILT A NATION" },
+  { id: "gallery", title: "AUTHENTIC ARCHIVAL PLATES" },
+  { id: "legacy", title: "A LEGACY THAT SHAPED A NATION." },
 ] as const;
 
 export function HomeSectionIndicator() {
@@ -61,10 +56,6 @@ export function HomeSectionIndicator() {
 
         indexLabel.textContent = `${String(sectionIndex + 1).padStart(2, "0")} / ${String(HOME_SECTIONS.length).padStart(2, "0")}`;
         titleLabel.textContent = section.title;
-        titleLabel.classList.toggle("text-pakistan-green", section.light);
-        titleLabel.classList.toggle("text-heritage-gold", !section.light);
-        indexLabel.classList.toggle("text-pakistan-green", section.light);
-        indexLabel.classList.toggle("text-heritage-gold", !section.light);
 
         announcement?.kill();
         gsap.killTweensOf(overlay);
@@ -91,7 +82,7 @@ export function HomeSectionIndicator() {
             autoAlpha: 0,
             y: reducedMotion ? 0 : -12,
             duration: exitDuration,
-            delay: reducedMotion ? 2 : 1.2,
+            delay: 1,
             ease: "power2.in",
           });
       };
@@ -122,16 +113,16 @@ export function HomeSectionIndicator() {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      className="pointer-events-none invisible fixed inset-x-4 top-[max(4.5rem,11vh)] z-30 mx-auto w-fit max-w-[min(56rem,calc(100vw-2rem))] text-center opacity-0"
+      className="pointer-events-none invisible fixed inset-x-4 top-[max(4.5rem,11vh)] z-30 mx-auto w-fit max-w-[min(48rem,calc(100vw-2rem))] border border-heritage-gold/25 bg-midnight-emerald px-5 py-3 text-center opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.22)] sm:px-7 sm:py-4"
     >
       <span
         ref={indexRef}
         aria-hidden="true"
-        className="mb-1 block font-sans text-[9px] font-semibold tracking-[0.3em] text-heritage-gold sm:text-[10px]"
+        className="mb-1 block font-sans text-[9px] font-semibold tracking-[0.3em] text-heritage-ivory/75 sm:text-[10px]"
       />
       <h2
         ref={titleRef}
-        className="font-display text-[clamp(1.35rem,3.8vw,2.7rem)] font-medium leading-[1.05] tracking-[0.035em] text-heritage-gold [text-shadow:0_1px_14px_rgba(7,27,18,0.5)]"
+        className="font-display text-[clamp(1.2rem,3.2vw,2.25rem)] font-medium leading-[1.08] tracking-[0.035em] text-heritage-gold"
       />
     </aside>
   );

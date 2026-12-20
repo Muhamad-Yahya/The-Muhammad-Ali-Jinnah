@@ -71,18 +71,10 @@ export function BiographyClosing() {
 
       <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         <div className="lg:col-span-7">
-          <p
-            data-bioclosing-reveal
-            className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.26em] text-heritage-gold uppercase"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>{BIOGRAPHY_CLOSING.label}</span>
-          </p>
-
           <h2
             id="bio-closing-heading"
             data-bioclosing-reveal
-            className="mt-5 font-display text-[clamp(2.6rem,5.4vw,5.4rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
+            className="font-display text-[clamp(2.6rem,5.4vw,5.4rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
           >
             {BIOGRAPHY_CLOSING.headline}
           </h2>

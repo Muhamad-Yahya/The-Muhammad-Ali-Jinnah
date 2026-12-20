@@ -8,6 +8,7 @@ import {
   LUCKNOW_PACT_DATA,
   NEHRU_REPORT_DATA,
 } from "@/content/jinnah-movement";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -100,25 +101,30 @@ export function LucknowNehruSection() {
                 {LUCKNOW_PACT_DATA.lead}
               </p>
 
-              <p
-                data-lucknow-reveal
-                className="mt-6 text-base leading-[1.8] text-slate-ink/84"
+              <ExpandableSectionContent
+                controlClassName="text-pakistan-green"
+                className="mt-6 text-base leading-[1.8]"
               >
-                {LUCKNOW_PACT_DATA.jinnahRole}
-              </p>
-
-              <blockquote
-                data-lucknow-reveal
-                className="mt-8 border-l-2 border-pakistan-green bg-white/70 p-6"
-              >
-                <p className="font-display text-xl leading-relaxed italic text-slate-ink sm:text-2xl">
-                  &ldquo;{LUCKNOW_PACT_DATA.excerpt.text}&rdquo;
+                <p
+                  data-lucknow-reveal
+                  className="text-slate-ink/84"
+                >
+                  {LUCKNOW_PACT_DATA.jinnahRole}
                 </p>
-                <footer className="mt-3 text-[11px] tracking-[0.16em] text-pakistan-green uppercase">
-                  {LUCKNOW_PACT_DATA.excerpt.attribution} ·{" "}
-                  {LUCKNOW_PACT_DATA.excerpt.date}
-                </footer>
-              </blockquote>
+
+                <blockquote
+                  data-lucknow-reveal
+                  className="mt-8 border-l-2 border-pakistan-green bg-white/70 p-6"
+                >
+                  <p className="font-display text-xl leading-relaxed italic text-slate-ink sm:text-2xl">
+                    &ldquo;{LUCKNOW_PACT_DATA.excerpt.text}&rdquo;
+                  </p>
+                  <footer className="mt-3 text-[11px] tracking-[0.16em] text-pakistan-green uppercase">
+                    {LUCKNOW_PACT_DATA.excerpt.attribution} ·{" "}
+                    {LUCKNOW_PACT_DATA.excerpt.date}
+                  </footer>
+                </blockquote>
+              </ExpandableSectionContent>
             </div>
 
             <div className="lg:col-span-6">
@@ -201,7 +207,10 @@ export function LucknowNehruSection() {
           </div>
 
           {/* Document Comparison Ledger: Nehru Draft vs. Jinnah's Amendments */}
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <ExpandableSectionContent
+            controlClassName="text-heritage-gold"
+            className="mt-12 grid grid-cols-1 gap-8 text-sm leading-relaxed lg:grid-cols-12 sm:text-base"
+          >
             <div
               data-nehru-reveal
               className="border border-border-dark bg-midnight-emerald/75 p-7 sm:p-9 lg:col-span-6"
@@ -260,7 +269,7 @@ export function LucknowNehruSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </ExpandableSectionContent>
         </div>
       </section>
     </>

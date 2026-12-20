@@ -13,10 +13,9 @@ import { PartitionIndependenceSection } from "@/components/movement/PartitionInd
 import { MovementPersonalities } from "@/components/movement/MovementPersonalities";
 import { HistoricalDocuments } from "@/components/movement/HistoricalDocuments";
 import { MovementClosing } from "@/components/movement/MovementClosing";
-import { MovementProgress } from "@/components/movement/MovementProgress";
 
 export const metadata: Metadata = {
-  title: "The Journey Towards Pakistan — Pakistan Movement | THE WORLD OF JINNAH",
+  title: "The Journey Towards Pakistan | Pakistan Movement | THE WORLD OF JINNAH",
   description:
     "Explore the historical journey of the Pakistan Movement (1906–1947): All-India Muslim League, Lucknow Pact, Nehru Report, Jinnah's Fourteen Points, Allahabad Address, Lahore Resolution, Cabinet Mission, and Independence.",
 };
@@ -32,7 +31,6 @@ export default function MovementPage() {
       </a>
 
       <Navbar />
-      <MovementProgress />
 
       <main id="movement-main" className="flex-1">
         <MovementHero />

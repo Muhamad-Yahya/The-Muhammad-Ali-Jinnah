@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function BiographyPrelude() {
   const sectionRef = useRef<HTMLElement>(null);
-  const earlyPortrait = ARCHIVAL_IMAGES.barrister1910;
+  const earlyPortrait = ARCHIVAL_IMAGES.jinnahCap1945;
 
   useGSAP(
     () => {

@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
 import { MOVEMENT_CLOSING } from "@/content/jinnah-movement";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -71,35 +72,28 @@ export function MovementClosing() {
 
       <div className="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         <div className="lg:col-span-7">
-          <p
-            data-mvclosing-reveal
-            className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.26em] text-heritage-gold uppercase"
-          >
-            <span className="h-px w-8 bg-heritage-gold/75" aria-hidden="true" />
-            <span>{MOVEMENT_CLOSING.label}</span>
-          </p>
-
           <h2
             id="mv-closing-heading"
             data-mvclosing-reveal
-            className="mt-5 font-display text-[clamp(2.6rem,5.3vw,5.3rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
+            className="font-display text-[clamp(2.6rem,5.3vw,5.3rem)] font-medium tracking-[-0.02em] leading-[0.95] text-flag-white"
           >
             {MOVEMENT_CLOSING.headline}
           </h2>
 
-          <p
-            data-mvclosing-reveal
-            className="mt-6 max-w-2xl text-base leading-relaxed text-heritage-ivory/86 sm:text-xl"
-          >
-            {MOVEMENT_CLOSING.supportingText}
-          </p>
+          <div data-mvclosing-reveal>
+            <ExpandableSectionContent
+              controlClassName="text-heritage-gold"
+              className="mt-6"
+            >
+              <p className="max-w-2xl text-base leading-relaxed text-heritage-ivory/86 sm:text-xl">
+                {MOVEMENT_CLOSING.supportingText}
+              </p>
 
-          <p
-            data-mvclosing-reveal
-            className="mt-4 max-w-xl text-sm leading-relaxed text-heritage-ivory/75 sm:text-base"
-          >
-            {MOVEMENT_CLOSING.reflection}
-          </p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-heritage-ivory/75 sm:text-base">
+                {MOVEMENT_CLOSING.reflection}
+              </p>
+            </ExpandableSectionContent>
+          </div>
 
           <div
             data-mvclosing-reveal

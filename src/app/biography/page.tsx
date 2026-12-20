@@ -6,7 +6,7 @@ import { BiographyExperience } from "@/components/biography/BiographyExperience"
 import { BiographyClosing } from "@/components/biography/BiographyClosing";
 
 export const metadata: Metadata = {
-  title: "The Man Behind the Nation — Biography | THE WORLD OF JINNAH",
+  title: "The Man Behind the Nation | Biography | THE WORLD OF JINNAH",
   description:
     "Explore the chronological biography of Quaid-e-Azam Muhammad Ali Jinnah (1876–1948): from Karachi and Lincoln's Inn to the Bombay Bar, constitutional leadership, the Pakistan Movement, and his service as Pakistan's first Governor-General.",
 };

@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ExternalLink } from "lucide-react";
 import { ALLAHABAD_ADDRESS_DATA } from "@/content/jinnah-movement";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -153,17 +154,22 @@ export function AllahabadAddressSection() {
 
             <div
               data-iqbal-reveal
-              className="mt-7 space-y-4 border border-border-dark bg-deep-forest/40 p-6 text-sm leading-relaxed text-heritage-ivory/82 sm:text-base"
+              className="mt-7"
             >
-              <p className="text-[10px] font-semibold tracking-[0.22em] text-heritage-gold uppercase">
-                Historical Distinction &amp; Scholarship Note
-              </p>
-              {ALLAHABAD_ADDRESS_DATA.contextParagraphs.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-              <p className="pt-1 text-[11px] tracking-[0.14em] text-muted-grey uppercase">
-                Source: {ALLAHABAD_ADDRESS_DATA.source}
-              </p>
+              <ExpandableSectionContent
+                controlClassName="text-heritage-gold"
+                className="space-y-4 border border-border-dark bg-deep-forest/40 p-6 text-sm leading-relaxed text-heritage-ivory/82 sm:text-base"
+              >
+                <p className="text-[10px] font-semibold tracking-[0.22em] text-heritage-gold uppercase">
+                  Historical Distinction &amp; Scholarship Note
+                </p>
+                {ALLAHABAD_ADDRESS_DATA.contextParagraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+                <p className="pt-1 text-[11px] tracking-[0.14em] text-muted-grey uppercase">
+                  Source: {ALLAHABAD_ADDRESS_DATA.source}
+                </p>
+              </ExpandableSectionContent>
             </div>
           </div>
         </div>

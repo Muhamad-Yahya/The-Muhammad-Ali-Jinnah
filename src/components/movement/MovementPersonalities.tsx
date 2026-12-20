@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Archive, ArrowRight, ExternalLink } from "lucide-react";
 import { MOVEMENT_PERSONALITIES } from "@/content/jinnah-movement";
 import { cn } from "@/lib/utils";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -226,10 +227,13 @@ export function MovementPersonalities() {
                     {selectedPerson.role}
                   </p>
 
-                  <div className="mt-5 space-y-4 text-sm leading-relaxed text-slate-ink/84 sm:text-base">
+                  <ExpandableSectionContent
+                    controlClassName="text-pakistan-green"
+                    className="mt-5 space-y-4 text-sm leading-relaxed text-slate-ink/84 sm:text-base"
+                  >
                     <p>{selectedPerson.contribution}</p>
                     <p>{selectedPerson.biographyNote}</p>
-                  </div>
+                  </ExpandableSectionContent>
 
                   <div className="mt-6 border-t border-border-light pt-4">
                     <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">

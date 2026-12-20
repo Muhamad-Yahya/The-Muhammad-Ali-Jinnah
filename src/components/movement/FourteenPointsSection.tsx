@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
 import { FOURTEEN_POINTS } from "@/content/jinnah-movement";
 import { cn } from "@/lib/utils";
+import { ExpandableSectionContent } from "@/components/shared/ExpandableSectionContent";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -169,7 +170,10 @@ export function FourteenPointsSection() {
                   </blockquote>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <ExpandableSectionContent
+                  controlClassName="text-pakistan-green"
+                  className="mt-6 grid grid-cols-1 gap-6 text-sm leading-relaxed sm:grid-cols-2 sm:text-base"
+                >
                   <div>
                     <p className="text-[10px] font-semibold tracking-[0.2em] text-pakistan-green uppercase">
                       Accessible Explanation
@@ -186,7 +190,7 @@ export function FourteenPointsSection() {
                       {activePoint.historicalContext}
                     </p>
                   </div>
-                </div>
+                </ExpandableSectionContent>
 
                 <p className="mt-6 text-[11px] tracking-[0.14em] text-slate-ink/60 uppercase">
                   Source: {activePoint.source}
