@@ -20,11 +20,13 @@ gsap.registerPlugin(ScrollTrigger);
 interface SmoothScrollContextValue {
   scrollTo: (target: string | number, offset?: number) => void;
   reducedMotion: boolean;
+  setScrollLocked: (locked: boolean) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   scrollTo: () => {},
   reducedMotion: false,
+  setScrollLocked: () => {},
 });
 
 export function useSmoothScroll(): SmoothScrollContextValue {
@@ -35,6 +37,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [scrollLocked, setScrollLocked] = useState(false);
   const pageNames: Record<string, string> = {
     "/": "Cinematic Opening",
     "/biography": "A Life Unfolding",
@@ -82,6 +85,16 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!scrollLocked) return;
+
+    lenisRef.current?.stop();
+
+    return () => {
+      lenisRef.current?.start();
+    };
+  }, [scrollLocked]);
+
   const scrollTo = useCallback(
     (target: string | number, offset = -72) => {
       if (typeof target === "number") {
@@ -120,7 +133,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, [pathname, scrollTo]);
 
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo, reducedMotion }}>
+    <SmoothScrollContext.Provider
+      value={{ scrollTo, reducedMotion, setScrollLocked }}
+    >
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
           <motion.div
