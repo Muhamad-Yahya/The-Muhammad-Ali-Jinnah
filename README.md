@@ -1,92 +1,116 @@
-# THE WORLD OF JINNAH
+<div align="center">
+  <img src="./src/app/icon.svg" width="68" height="68" alt="The World of Jinnah crescent-and-star mark" />
+  <h1>THE WORLD OF JINNAH</h1>
+  <p><strong>DISCOVER THE MAN. EXPLORE THE LEGACY.</strong></p>
+  <p><em>A cinematic digital heritage experience about Muhammad Ali Jinnah and the making of Pakistan.</em></p>
+  <p>
+    <a href="#explore-the-experience">Explore the experience</a>
+    &nbsp;·&nbsp;
+    <a href="#run-locally">Run locally</a>
+    &nbsp;·&nbsp;
+    <a href="./docs/INDEX.md">Read the documentation</a>
+  </p>
+  <br />
+  <img src="./public/images/jinnah/jinnah-hero-1945.png" width="260" alt="Archival portrait of Muhammad Ali Jinnah from the project's image collection" />
+  <p><sub>One life, told through a country's defining moments.</sub></p>
+</div>
 
-**DISCOVER THE MAN. EXPLORE THE LEGACY.**
+---
 
-An immersive digital heritage experience exploring the life, political leadership, constitutional vision and legacy of Quaid-e-Azam Muhammad Ali Jinnah and the creation of Pakistan.
+## A story made to be explored
 
-## About the project
+History is more than a sequence of dates. **THE WORLD OF JINNAH** brings the life and political legacy of Quaid-e-Azam Muhammad Ali Jinnah into an immersive, editorial experience—connecting biography, constitutional milestones, speeches, people and photographs.
 
-THE WORLD OF JINNAH combines editorial storytelling, archival photography, a chronological biography, an interactive timeline, a Pakistan Movement feature, and an archive of speeches, quotations, people and photographs. The site is designed as an educational work of digital heritage rather than a conventional biography article.
+Move through the story at your own pace: enter through a cinematic Pakistan map introduction, follow a chapter-based biography, trace events across an interactive timeline, or explore the documents and voices that shaped the Pakistan Movement.
 
-The project uses 25 December 1876 as Jinnah's birth date. On that basis, 25 December 2026 marks the 150th anniversary of his birth. The anniversary is an opportunity to revisit the historical record and the origins of Pakistan; it does not by itself establish any particular historical interpretation.
+<div align="center">
+  <br />
+  <strong>6 EXPERIENCES</strong>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <strong>9 BIOGRAPHY CHAPTERS</strong>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <strong>23 TIMELINE MOMENTS</strong>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <strong>14 CURATED QUOTATIONS</strong>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <strong>26 PHOTO RECORDS</strong>
+  <br /><br />
+</div>
 
-## What is implemented
+## Explore the experience
 
-- A homepage with a first-visit Pakistan map intro, cinematic hero, story sections, milestone figures, quotations and an archival photo preview.
-- A nine-chapter biography with chapter navigation and expandable text.
-- A six-period, filterable timeline with 23 milestone records, year jumps and a historical-details panel.
-- A documentary-style Pakistan Movement page covering constitutional developments, personalities, negotiations, the Lahore Resolution, Partition and independence.
-- A speech and quotation archive with search, year/category filtering, transcript excerpts and source links.
-- A People & Photographs exhibition with searchable people, photograph filters, provenance information and a keyboard/touch-operated lightbox.
-- Shared navigation, an archive explorer, smooth scrolling, motion effects, and responsive layouts.
+| Route | Experience |
+|---|---|
+| `/` | **The opening.** A first-visit map reveal leads into the cinematic homepage and its story, milestones, quotations and archival imagery. |
+| `/biography` | **The life.** Nine chapters follow Jinnah's journey, with chapter navigation and expandable reading. |
+| `/timeline` | **The chronology.** Browse 23 milestones across six periods, jump to a year and open event details. |
+| `/movement` | **The political story.** Explore constitutional developments, personalities, negotiations, the Lahore Resolution, Partition and independence. |
+| `/speeches` | **The words.** Search and filter a collection of speeches, transcript excerpts and quotations. |
+| `/gallery` | **The people and photographs.** Browse people and archival images, with filters, provenance details and an interactive lightbox. |
 
-The implemented routes are `/`, `/biography`, `/timeline`, `/movement`, `/speeches` and `/gallery`. There is no separate `/sources` or `/vision` route; source directories and vision-related material appear within other pages where implemented. See [the route guide](./docs/WEBSITE_STRUCTURE.md).
+## An experience with a point of view
 
-## Technology
+The visual language pairs Pakistan green and deep emerald with heritage gold and ivory. Editorial serif typography, archival photography and carefully paced motion give the history room to breathe; responsive layouts and keyboard-aware interactions keep the experience accessible across devices.
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, GSAP with ScrollTrigger and `@gsap/react`, Motion for React (`motion/react`), Lenis, `next/image`, `next/font`, and Lucide React. The current app does not use Three.js, React Three Fiber, Drei, or Fuse.js. See [technical documentation](./docs/TECHNICAL_DOCUMENTATION.md).
+Motion is part of the storytelling—not decoration for its own sake. GSAP and ScrollTrigger shape scroll-led moments, Motion supports interface transitions, and Lenis provides smooth scrolling. The map introduction is an inline SVG experience, not a heavy 3D scene.
+
+## Built with
+
+| Layer | Tools |
+|---|---|
+| Application | Next.js 16 App Router, React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Motion and scrolling | GSAP, ScrollTrigger, `@gsap/react`, Motion for React, Lenis |
+| Interface | Lucide React, `next/image`, `next/font` |
+| Content | Typed local TypeScript records and locally bundled imagery |
 
 ## Run locally
 
-Requirements: Node.js **20.9 or newer** (the installed Next.js package declares `>=20.9.0`) and npm.
+**Requirements:** Node.js 20.9 or newer and npm.
 
-```powershell
+```bash
 npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open [http://localhost:3000](http://localhost:3000).
 
-Useful scripts:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the completed production build |
 
-```powershell
-npm run dev      # Local development
-npm run lint     # ESLint
-npm run build    # Production build
-npm run start    # Serve a completed production build
-```
+No application environment variables are currently read by the source code. For detailed setup and troubleshooting, see [Installation and Setup](./docs/INSTALLATION_AND_SETUP.md).
 
-No application environment variables are currently read by the source code. Do not add credentials to the repository. Detailed instructions are in [Installation and Setup](./docs/INSTALLATION_AND_SETUP.md).
-
-## Production and deployment
-
-`npm run build` creates a Next.js production build; `npm run start` serves it. The repository does not establish a production hosting provider, configured domain, CI/CD deployment, or hosting-specific configuration. Do not interpret the Vercel ignore entry as proof that the site is deployed on Vercel. See [Deployment](./docs/DEPLOYMENT.md).
-
-## Project structure
+## Project map
 
 ```text
 .
-├── README.md
-├── design.md                    # Established creative and motion direction
-├── docs/                        # Project documentation
-├── public/
-│   ├── icon.svg                 # Framework starter asset (not the app favicon)
-│   └── images/jinnah/           # Local archival and contextual images
+├── design.md                 # Creative direction and motion principles
+├── docs/                     # Project, implementation and research guides
+├── public/images/jinnah/      # Locally bundled historical and contextual photos
 └── src/
-    ├── app/                     # App Router routes, metadata and global CSS
-    ├── components/              # Route, shared, navigation and interaction UI
-    ├── content/                 # Typed editorial, historical and image records
-    ├── lib/                     # Small shared utilities
-    └── types/                   # Shared content and component types
+    ├── app/                   # Routes, metadata, global styles and app icon
+    ├── components/            # Shared UI and page experiences
+    ├── content/               # Typed historical and editorial records
+    ├── lib/                   # Shared utilities
+    └── types/                 # Shared TypeScript definitions
 ```
 
-## Historical credibility and credits
+## History deserves careful sourcing
 
-The site contains links to primary records, institutional resources, Wikimedia Commons file pages, and secondary works. Their level of verification is not uniform. Some current quote and photo records point to general reference pages rather than the underlying primary document. The documentation therefore records source status and known gaps instead of describing every in-app attribution as independently verified.
+This is an educational digital experience, not a critical edition of historical documents. The source record varies by claim: some featured material is supported by direct institutional sources, while other citations lead to general reference pages or need page-level archival evidence.
 
-Begin with:
+The project documentation makes those distinctions explicit. Image captions and license fields reflect project metadata and **are not blanket rights clearance**; check original file pages before reuse or republication.
 
 - [Historical content guide](./docs/HISTORICAL_CONTENT.md)
 - [Sources and verification register](./docs/SOURCES.md)
 - [Assets and attribution register](./docs/ASSETS_AND_ATTRIBUTION.md)
-- [Documentation index](./docs/INDEX.md)
 
-Historical photographs are locally bundled; attribution and license statements are recorded in the content modules and shown in parts of the interface. Those declarations must be checked against each original file page before republication. The Pakistan map intro cites Natural Earth 1:110m Admin-0 country data in its component.
+## Keep exploring
 
-## Acknowledgements
+The complete guide to the project—including its architecture, routes, design system, interactions, accessibility and deployment notes—is in the [documentation index](./docs/INDEX.md). The repository does not identify a production host or deployment domain; see [Deployment](./docs/DEPLOYMENT.md) for what is known.
 
-The project draws on the work of historians and biographers, official Pakistani and British records, institutional archival material, Wikimedia Commons contributors, and the Natural Earth mapping project. Individual item-level credits and verification notes are maintained in the documentation rather than inferred from a generic acknowledgement.
-
-## More documentation
-
-Read [docs/INDEX.md](./docs/INDEX.md) for the full guide to the project, implementation, design, interactions, history, sources, assets, setup, deployment, accessibility and performance.
+<div align="center">
+  <br />
+  <strong>THE WORLD OF JINNAH</strong><br />
+  <sub>A LEGACY THAT SHAPED A NATION.</sub>
+</div>
