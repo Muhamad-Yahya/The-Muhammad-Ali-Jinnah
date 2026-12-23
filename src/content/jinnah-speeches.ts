@@ -3,6 +3,7 @@ import { MOVEMENT_IMAGES } from "@/content/jinnah-movement";
 import type {
   ArchiveSourceEntry,
   CuratedQuotation,
+  PakistanSpeechMapEntry,
   SpeechEntry,
 } from "@/types/heritage";
 
@@ -297,6 +298,117 @@ export const ARCHIVED_SPEECHES: readonly SpeechEntry[] = [
   },
 ];
 
+const GOVERNOR_GENERAL_SPEECHES_SOURCE =
+  "https://books.google.com/books?id=ta2HsCRp7dsC";
+
+export const PAKISTAN_SPEECH_MAP_ADDITIONS: readonly PakistanSpeechMapEntry[] =
+  [
+    {
+      id: "peshawar-civil-servants-1948",
+      title: "Address to Civil Servants in Peshawar",
+      date: "April 1948",
+      location: "Peshawar",
+      category: "Address",
+      historicalContext:
+        "Delivered to civil servants holding important positions in the provincial administration. Jinnah cautioned them against political pressure and partisan activity.",
+      summary:
+        "The published address calls the services the backbone of the state and urges officials to serve the people and state fearlessly and honestly.",
+      excerpt:
+        "The first thing that I want to tell you is that you should never be influenced by any political pressure, by any political party or any individual politician.",
+      sourceTitle:
+        "Jinnah's Message: Address to Civil Servants in Peshawar, April 1948",
+      sourceInstitution:
+        "Federal Investigation Agency, Government of Pakistan",
+      sourceUrl:
+        "https://www.fia.gov.pk/files/publications/1728096587.pdf",
+    },
+    {
+      id: "peshawar-islamia-college-1948",
+      title: "Address at Islamia College, Peshawar",
+      date: "12 April 1948",
+      location: "Islamia College, Peshawar",
+      category: "Address",
+      historicalContext:
+        "The 1948 speech compilation records this address at Islamia College on 12 April 1948.",
+      summary:
+        "An address to the Islamia College community during Jinnah's April 1948 visit to Peshawar.",
+      sourceTitle:
+        "Speeches by Quaid-i-Azam Mohammad Ali Jinnah, Governor-General of Pakistan, 3 June 1947–14 August 1948",
+      sourceInstitution: "Saifee Printers, 1948",
+      sourceUrl: GOVERNOR_GENERAL_SPEECHES_SOURCE,
+    },
+    {
+      id: "peshawar-edwards-college-1948",
+      title: "Address at Edwards College, Peshawar",
+      date: "18 April 1948",
+      location: "Edwards College, Peshawar",
+      category: "Address",
+      historicalContext:
+        "The 1948 speech compilation records this address at Edwards College on 18 April 1948.",
+      summary:
+        "An address to the Edwards College community during Jinnah's April 1948 visit to Peshawar.",
+      sourceTitle:
+        "Speeches by Quaid-i-Azam Mohammad Ali Jinnah, Governor-General of Pakistan, 3 June 1947–14 August 1948",
+      sourceInstitution: "Saifee Printers, 1948",
+      sourceUrl: GOVERNOR_GENERAL_SPEECHES_SOURCE,
+    },
+    {
+      id: "sibi-shahi-darbar-1948",
+      title: "Speech at Shahi Darbar, Sibi",
+      date: "14 February 1948",
+      location: "Shahi Darbar, Sibi",
+      category: "Speech",
+      historicalContext:
+        "Dawn's archival republication of the contemporary report records Jinnah's proposed Governor-General's Advisory Council for Baluchistan. Though its members would be nominated, it could advise the Governor-General and submit recommendations, including after reviewing the provincial budget under the Provisional Constitution.",
+      summary:
+        "Jinnah described the council as a way for the people of Baluchistan to take part in their province's administration and governance.",
+      excerpt:
+        "A body which will enable the people to play their full part in the administration and governance of their province",
+      sourceTitle:
+        "From the Past Pages of Dawn: 1948: Seventy-five years ago: Council for Baluchistan",
+      sourceInstitution: "Dawn",
+      sourceUrl: "https://www.dawn.com/news/1737173",
+      additionalSources: [
+        {
+          title:
+            "PIPS Parliamentary Research Digest, Volume 10, Issues 8–9, p. 24",
+          institution: "Pakistan Institute for Parliamentary Services",
+          url: "https://www.pips.gov.pk/wp-content/uploads/2023/10/PIPS-Parliamentary-Research-Digest-10-VOL-8-and-9-Issue.pdf",
+        },
+      ],
+    },
+    {
+      id: "quetta-staff-college-1948",
+      title: "Address at Staff College, Quetta",
+      date: "14 June 1948",
+      location: "Staff College, Quetta",
+      category: "Address",
+      historicalContext:
+        "The 1948 speech compilation records Jinnah's address at Staff College, Quetta, on 14 June.",
+      summary:
+        "An address to the Staff College community during Jinnah's June 1948 visit to Quetta.",
+      sourceTitle:
+        "Speeches by Quaid-i-Azam Mohammad Ali Jinnah, Governor-General of Pakistan, 3 June 1947–14 August 1948",
+      sourceInstitution: "Saifee Printers, 1948",
+      sourceUrl: GOVERNOR_GENERAL_SPEECHES_SOURCE,
+    },
+    {
+      id: "quetta-municipality-civic-address-1948",
+      title: "Reply to Quetta Municipality's Civic Address",
+      date: "15 June 1948",
+      location: "Quetta",
+      category: "Address",
+      historicalContext:
+        "The 1948 speech compilation records Jinnah's reply to a civic address presented by the Quetta Municipality on 15 June.",
+      summary:
+        "A formal reply to the civic address presented by Quetta Municipality during Jinnah's visit.",
+      sourceTitle:
+        "Speeches by Quaid-i-Azam Mohammad Ali Jinnah, Governor-General of Pakistan, 3 June 1947–14 August 1948",
+      sourceInstitution: "Saifee Printers, 1948",
+      sourceUrl: GOVERNOR_GENERAL_SPEECHES_SOURCE,
+    },
+  ];
+
 export const CURATED_QUOTATIONS: readonly CuratedQuotation[] = [
   {
     id: "q-equality-1947",
@@ -456,6 +568,44 @@ export const CURATED_QUOTATIONS: readonly CuratedQuotation[] = [
 ];
 
 export const ARCHIVE_SOURCES_DIRECTORY: readonly ArchiveSourceEntry[] = [
+  {
+    id: "src-governor-general-speeches",
+    title:
+      "Speeches by Quaid-i-Azam Mohammad Ali Jinnah, Governor-General of Pakistan, 3 June 1947–14 August 1948",
+    institutionOrAuthor: "Saifee Printers",
+    category: "Official Compilation",
+    yearOrPeriod: "1948",
+    note: "Contemporary compilation used for the documented Peshawar college and Quetta addresses in the city map.",
+    url: GOVERNOR_GENERAL_SPEECHES_SOURCE,
+  },
+  {
+    id: "src-jinnah-message-peshawar",
+    title: "Jinnah's Message: Address to Civil Servants in Peshawar",
+    institutionOrAuthor: "Federal Investigation Agency, Government of Pakistan",
+    category: "Original Transcript",
+    yearOrPeriod: "April 1948",
+    note: "Government publication preserving Jinnah's address to civil servants in Peshawar.",
+    url: "https://www.fia.gov.pk/files/publications/1728096587.pdf",
+  },
+  {
+    id: "src-pips-sibi",
+    title: "PIPS Parliamentary Research Digest, Volume 10, Issues 8–9",
+    institutionOrAuthor: "Pakistan Institute for Parliamentary Services",
+    category: "Institutional Archive",
+    yearOrPeriod: "2023",
+    note: "Cites Jinnah's 14 February 1948 speech at Shahi Darbar, Sibi, with an excerpt on democratic consultation.",
+    url: "https://www.pips.gov.pk/wp-content/uploads/2023/10/PIPS-Parliamentary-Research-Digest-10-VOL-8-and-9-Issue.pdf",
+  },
+  {
+    id: "src-dawn-sibi",
+    title:
+      "From the Past Pages of Dawn: 1948: Seventy-five years ago: Council for Baluchistan",
+    institutionOrAuthor: "Dawn",
+    category: "Institutional Archive",
+    yearOrPeriod: "15 February 2023 (reprinting the 1948 report)",
+    note: "Reproduces the contemporary report on the Sibi address and proposed Governor-General's Advisory Council for Baluchistan.",
+    url: "https://www.dawn.com/news/1737173",
+  },
   {
     id: "src-na-pk",
     title: "Constituent Assembly of Pakistan Debates (11 & 14 August 1947)",

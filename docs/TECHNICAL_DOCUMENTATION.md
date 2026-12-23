@@ -45,6 +45,8 @@ Shared types are in `src/types/heritage.ts`; `src/lib/utils.ts` contains shared 
 
 ## Navigation, search and filtering
 
+The speeches route also derives Karachi and Lahore selections from the existing speech locations and places them on a Natural Earth-based Pakistan SVG; selecting a city reveals its existing speech records and references.
+
 `Navbar` and `SiteFooter` use the shared `NAV_ITEMS`. Route links are Next.js links; homepage section links use the smooth-scroll provider. The archive explorer in `components/navigation/ArchiveExplorer.tsx` builds a local in-memory index from biography, timeline, movement, speech, quotation, personality and photo data. It offers text matching and category filters; it is not powered by Fuse.js or a remote search API.
 
 The timeline filters by Personal Life, Political Journey and Pakistan Movement and updates its year anchors to match. Speeches and quotations each provide local search/filter controls. The gallery supports text search, personality-role filters, photograph category filters and person/photo cross-navigation.

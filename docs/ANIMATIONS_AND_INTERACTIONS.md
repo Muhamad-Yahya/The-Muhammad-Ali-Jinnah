@@ -32,6 +32,8 @@ Movement hero and sections use scoped GSAP reveals; selected images use clipped 
 
 ## Speeches and quotations
 
+`SpeechesCityMap.tsx` reuses the Natural Earth Pakistan silhouette, positions markers from geographic coordinates, and builds city collections from existing speech location records. Karachi and Lahore markers are keyboard-operable buttons; a compact city list is available below the map on narrower screens. GSAP reveals the map and markers, while Motion transitions the selected city's records.
+
 The speech hero and featured 11 August address use GSAP reveals. The speech archive has local search and year selection; quotations have search/category filters and copy/share actions. Transcript and detail panels use Motion. The sources directory uses a ScrollTrigger reveal. There is no bundled audio player or audio file.
 
 ## Gallery

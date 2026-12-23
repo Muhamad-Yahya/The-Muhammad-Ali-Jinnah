@@ -61,6 +61,8 @@ The page retains its own documentary treatment and does not use a page-specific 
 
 ## `/speeches` — Speeches & Quotations
 
+The speeches route includes an interactive map of Karachi and Lahore, the two cities in the existing speech records located within present-day Pakistan. Selecting a city reveals its associated records, excerpts, transcript extracts, available images, audio status and source references. The Aligarh address remains in the archive and is not plotted on the Pakistan map.
+
 The route contains a speeches hero, a featured treatment of the 11 August 1947 Constituent Assembly address, a searchable/year-filtered speeches archive, a searchable/category-filtered quotations archive, and a source directory. Transcript excerpts and the distinction between editorial context and quoted text are explicit parts of the UI. A transcript download is generated from local text; the site does not bundle audio recordings.
 
 ## `/gallery` — People & Photographs

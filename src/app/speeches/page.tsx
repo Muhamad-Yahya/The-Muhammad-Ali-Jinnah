@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navigation/Navbar";
 import { SiteFooter } from "@/components/navigation/SiteFooter";
 import { SpeechesHero } from "@/components/speeches/SpeechesHero";
+import { SpeechesCityMap } from "@/components/speeches/SpeechesCityMap";
 import { FeaturedSpeechCenterpiece } from "@/components/speeches/FeaturedSpeechCenterpiece";
 import { SpeechesQuotationsArchive } from "@/components/speeches/SpeechesQuotationsArchive";
 import { SpeechesSourcesDirectory } from "@/components/speeches/SpeechesSourcesDirectory";
@@ -26,6 +27,7 @@ export default function SpeechesPage() {
 
       <main id="speeches-main" className="flex-1">
         <SpeechesHero />
+        <SpeechesCityMap />
         <FeaturedSpeechCenterpiece />
         <SpeechesQuotationsArchive />
         <SpeechesSourcesDirectory />

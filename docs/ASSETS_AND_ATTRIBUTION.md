@@ -45,6 +45,7 @@ The values below reproduce the project metadata, not a blanket legal clearance. 
 
 ## Other assets and provenance notes
 
+- **Speeches map:** reuses the Natural Earth 1:110m Admin-0 Pakistan silhouette and positions Karachi and Lahore using geographic coordinates; the map links to the dataset page.
 - **Pakistan map intro:** inline SVG path in `src/components/intro/PakistanMapIntro.tsx`; component comment attributes the source geometry to Natural Earth 1:110m Admin-0 Pakistan. Natural Earth describes the country dataset as showing de-facto boundaries by default. The app should preserve the dataset version, extraction process and any geometry simplification if the shape is redistributed as a stand-alone asset.
 - **Favicon:** `src/app/icon.svg`, a locally authored SVG crescent-and-star emblem. It is an emblem, not an archival photograph or official government seal.
 - **Navbar mark:** inline SVG in `src/components/navigation/Navbar.tsx`.

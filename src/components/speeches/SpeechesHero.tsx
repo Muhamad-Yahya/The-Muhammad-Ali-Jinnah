@@ -117,18 +117,6 @@ export function SpeechesHero() {
           ))}
         </div>
       </div>
-      <blockquote
-        aria-label="Verified historical quotation"
-        className="pointer-events-none absolute right-[5%] bottom-[12%] z-20 hidden max-w-[280px] border-l border-heritage-gold/55 pl-4 lg:block"
-      >
-        <p className="font-display text-xl leading-snug italic text-heritage-ivory/88">
-          “You are free to go to your temples ... or to any other place of worship.”
-        </p>
-        <footer className="mt-2 text-[9px] tracking-[0.18em] text-heritage-gold uppercase">
-          11 Aug 1947 · Verified Context
-        </footer>
-      </blockquote>
-
       <div className="relative z-10 mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-8 lg:pr-8">
           <h1

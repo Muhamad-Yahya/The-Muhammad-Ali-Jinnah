@@ -238,6 +238,29 @@ export interface SpeechEntry {
   image?: ArchivalImage;
 }
 
+export interface PakistanSpeechMapEntry {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  category: "Speech" | "Address" | "Historical Event";
+  historicalContext: string;
+  summary: string;
+  excerpt?: string;
+  transcriptParagraphs?: readonly string[];
+  transcriptAvailableNote?: string;
+  audioStatus?: string;
+  sourceTitle: string;
+  sourceInstitution: string;
+  sourceUrl: string;
+  additionalSources?: readonly {
+    title: string;
+    institution: string;
+    url: string;
+  }[];
+  image?: ArchivalImage;
+}
+
 export type QuoteCategory =
   | "Education"
   | "Unity"

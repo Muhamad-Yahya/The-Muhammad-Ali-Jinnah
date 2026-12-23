@@ -8,6 +8,7 @@
 - Global CSS supplies a visible heritage-gold `:focus-visible` outline.
 - Navigation menus and dialogs use accessible names, `aria-expanded`/`aria-modal` where applicable, and Escape handling in several overlays.
 - The timeline dossier and gallery lightbox move focus to their close button and support keyboard dismissal; the lightbox also supports arrow-key and touch navigation.
+- Speeches map markers are keyboard-operable buttons with selected-state semantics; a separate city-selection list is exposed on narrower screens.
 - Expandable sections use buttons with `aria-expanded` and `aria-controls`.
 - Some page text distinguishes transcript excerpts from historical context; source URLs open in a new tab with `rel="noopener noreferrer"`.
 

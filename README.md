@@ -41,7 +41,7 @@ Move through the story at your own pace: enter through a cinematic Pakistan map 
 | `/biography` | **The life.** Nine chapters follow Jinnah's journey, with chapter navigation and expandable reading. |
 | `/timeline` | **The chronology.** Browse 23 milestones across six periods, jump to a year and open event details. |
 | `/movement` | **The political story.** Explore constitutional developments, personalities, negotiations, the Lahore Resolution, Partition and independence. |
-| `/speeches` | **The words.** Search and filter a collection of speeches, transcript excerpts and quotations. |
+| `/speeches` | **The words.** Explore speech records by city on an interactive Pakistan map, then search and filter transcripts and quotations. |
 | `/gallery` | **The people and photographs.** Browse people and archival images, with filters, provenance details and an interactive lightbox. |
 
 ## An experience with a point of view
